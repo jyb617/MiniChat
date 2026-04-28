@@ -1,0 +1,15 @@
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+cmake_install.cmake
+
+chat_server
+chat_client
+*.o
+*.obj
+*.exe
+
+.vscode/
+.idea/
