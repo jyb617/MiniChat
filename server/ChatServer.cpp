@@ -18,7 +18,7 @@ namespace {
 constexpr int kMaxEvents = 64;
 constexpr std::size_t kMaxInputBufferSize = 64 * 1024;
 
-void addReadEvent(int epollFd, int fd) {
+void addReadEvent(int epollFd, int fd) {/*设定epoll事件触发响应*/
     epoll_event event{};
     event.events = EPOLLIN;
     event.data.fd = fd;
@@ -33,7 +33,7 @@ void addReadEvent(int epollFd, int fd) {
 ChatServer::ChatServer(std::string ip, int port)
     : ip_(std::move(ip)), port_(port), router_(users_) {}
 
-ChatServer::~ChatServer() {
+ChatServer::~ChatServer() {/*析构函数 ，关闭客户端fd，再关闭自己的epoll和listend*/
     for (const auto& item : inputBuffers_) {
         socketutil::closeQuietly(item.first);
     }
